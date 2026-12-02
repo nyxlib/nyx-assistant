@@ -12,7 +12,7 @@
     "license": "LGPL-3.0-or-later",
     "dependencies": {
         "@vueform/multiselect": "^2.6.11",
-        "bootstrap": "^5.3.8",
+        "bootstrap": "6.0.0-alpha.2",
         "md-editor-v3": "^6.2.1",
         "uuid": "^13.0.0",
         "vue": "^3.5.25",
@@ -21,7 +21,6 @@
     },
     "devDependencies": {
         "@babel/preset-env": "^7.28.5",
-        "@types/bootstrap": "^5.2.10",
         "@vitejs/plugin-vue": "^6.0.3",
         "babel-loader": "^10.0.0",
         "css-loader": "^7.1.2",

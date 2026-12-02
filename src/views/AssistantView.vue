@@ -227,19 +227,19 @@ const saveDrv = () => {
 
     <teleport to="#nyx_toolbar">
 
-        <button class="btn btn-sm btn-outline-warning me-2" type="button" @click="newDrv">
+        <button class="btn-sm btn-outline theme-warning me-2" type="button" @click="newDrv">
             <i class="bi bi-plus-lg"></i> New
         </button>
 
-        <button class="btn btn-sm btn-outline-primary me-2" type="button" @click="openDrv">
+        <button class="btn-sm btn-outline theme-primary me-2" type="button" @click="openDrv">
             <i class="bi bi-upload"></i> Open
         </button>
 
-        <button class="btn btn-sm btn-outline-primary me-2" type="button" @click="saveDrv">
+        <button class="btn-sm btn-outline theme-primary me-2" type="button" @click="saveDrv">
             <i class="bi bi-download"></i> Save
         </button>
 
-        <button class="btn btn-sm btn-outline-primary me-0" type="button" @click="saveDrvAs">
+        <button class="btn-sm btn-outline theme-primary me-0" type="button" @click="saveDrvAs">
             <i class="bi bi-download"></i> Save As
         </button>
 

@@ -87,13 +87,13 @@ const vectorRm = (vector) => {
             <i class="bi bi-braces"></i>
             Vectors
             [
-            <button class="btn btn-xs btn-primary" type="button" @click="vectorAppend">
+            <button class="btn-xs btn-solid theme-primary" type="button" @click="vectorAppend">
                 <i class="bi bi-plus-lg"></i>
                 Add vector
             </button>
             ]
         </div>
-        <div class="card-body px-3 py-2">
+        <div class="card-body d-block px-3 py-2">
 
             <!-- *************************************************************************************************** -->
 
@@ -122,15 +122,15 @@ const vectorRm = (vector) => {
                         <tr :key="vector.id">
                             <td class="text-center">
                                 <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
-                                <button class="btn btn-sm btn-link" type="button" @click="vectorRm(vector)">
-                                    <i class="bi bi-trash2 text-danger"></i>
+                                <button class="btn-sm btn-link" type="button" @click="vectorRm(vector)">
+                                    <i class="bi bi-trash2 fg-danger"></i>
                                 </button>
                             </td>
                             <td class="text-start">
                                 <input class="form-control form-control-sm" type="text" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" v-model.trim="vector.name" />
                             </td>
                             <td class="text-start">
-                                <select class="form-select form-select-sm" v-model="vector.type">
+                                <select class="form-control form-control-sm" v-model="vector.type">
                                     <option value="number">Number</option>
                                     <option value="text">Text</option>
                                     <option value="light">Light</option>

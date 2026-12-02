@@ -24,11 +24,11 @@ const configStore = addon.configStore();
 
         <!-- *********************************************************************************************************** -->
 
-        <div class="card shadow-sm mx-auto mb-3 w-100 w-lg-50">
+        <div class="card shadow-sm mx-auto mb-3 w-100 lg:w-50">
             <div class="card-header">
                 Nyx Gen
             </div>
-            <div class="card-body">
+            <div class="card-body d-block">
 
                 <!-- *********************************************************************************************** -->
 
@@ -39,7 +39,7 @@ const configStore = addon.configStore();
 
                 <!-- *********************************************************************************************** -->
 
-                <div class="alert alert-primary mb-0" role="alert">
+                <div class="alert theme-primary mb-0" role="alert">
                     <i class="bi bi-download"></i> <a href="https://github.com/nyxlib/nyx-gen" target="_blank">Install Nyx Gen.</a>
                 </div>
 

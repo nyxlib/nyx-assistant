@@ -38,7 +38,7 @@ const props = defineProps({
         <tab-pane title="Device">
 
             <div class="row">
-                <div class="col-md-4">
+                <div class="md:col-4">
 
                     <!-- ******************************************************************************************* -->
 
@@ -46,7 +46,7 @@ const props = defineProps({
                         <div class="card-header px-3 py-2">
                             Device <i class="bi bi-info-circle-fill" :title="`Id: ${device.id}`" v-tooltip></i>
                         </div>
-                        <div class="card-body px-3 py-2">
+                        <div class="card-body d-block px-3 py-2">
 
                             <!-- *********************************************************************************** -->
 
@@ -71,9 +71,11 @@ const props = defineProps({
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="form-check form-switch mb-0">
-                                <input class="form-check-input" type="checkbox" role="switch" :true-value="true" :false-value="false" id="E5C4DAF2" v-model="device.disabled" />
-                                <label class="form-check-label" for="E5C4DAF2">Disabled</label>
+                            <div class="form-field mb-0">
+                                <div class="switch">
+                                    <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="E5C4DAF2" v-model="device.disabled" />
+                                </div>
+                                <label for="E5C4DAF2">Disabled</label>
                             </div>
 
                             <!-- *********************************************************************************** -->
@@ -84,7 +86,7 @@ const props = defineProps({
                     <!-- ******************************************************************************************* -->
 
                 </div>
-                <div class="col-md-8">
+                <div class="md:col-8">
 
                     <!-- ******************************************************************************************* -->
 

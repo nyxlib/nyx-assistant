@@ -127,24 +127,22 @@ onMounted(() => {
             <i class="bi bi-cpu"></i>
             Devices
             [
-            <button class="btn btn-xs btn-primary me-1" type="button" @click="deviceAppend()">
+            <button class="btn-xs btn-solid theme-primary me-1" type="button" @click="deviceAppend()">
                 <i class="bi bi-plus-lg"></i>
                 Add device
             </button>
             <div class="btn-group">
-                <button class="btn btn-xs btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <button class="btn-xs btn-solid theme-primary" type="button" data-bs-toggle="menu" aria-expanded="false">
                     <i class="bi bi-plus-lg"></i>
                     Add from template
                 </button>
-                <ul class="dropdown-menu">
-                    <li v-for="name in Object.keys(state.templates)" :key="name">
-                        <a class="dropdown-item" href="#/assistant" @click="templateAppend(name)">{{ name }}</a>
-                    </li>
-                </ul>
+                <div class="menu">
+                    <a class="menu-item" href="#/assistant" v-for="name in Object.keys(state.templates)" :key="name" @click="templateAppend(name)">{{ name }}</a>
+                </div>
             </div>
             ]
         </div>
-        <div class="card-body px-3 py-2">
+        <div class="card-body d-block px-3 py-2">
 
             <!-- *************************************************************************************************** -->
 
@@ -170,8 +168,8 @@ onMounted(() => {
                         <tr :key="device.id">
                             <td class="text-center">
                                 <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
-                                <button class="btn btn-sm btn-link" type="button" @click="deviceRm(device)">
-                                    <i class="bi bi-trash2 text-danger"></i>
+                                <button class="btn-sm btn-link" type="button" @click="deviceRm(device)">
+                                    <i class="bi bi-trash2 fg-danger"></i>
                                 </button>
                             </td>
                             <td class="text-start">

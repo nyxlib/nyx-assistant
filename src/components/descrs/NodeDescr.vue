@@ -207,12 +207,12 @@ onBeforeUnmount(() => {
         <tab-pane title="Node" icon="hdd-network" @show="() => tooltipInstance?.show()" @hide="() => tooltipInstance?.hide()">
 
             <div class="row">
-                <div class="col-md-6">
+                <div class="md:col-6">
 
                     <!-- ******************************************************************************************* -->
 
                     <div class="card shadow-sm mb-3" id="E4760D6D">
-                        <select class="card-header form-select border-0 border-bottom px-3 py-2" v-model="globals.mode">
+                        <select class="card-header form-control border-0 border-bottom px-3 py-2" v-model="globals.mode">
                             <option value="posix-c">Node for C on POSIX systems</option>
                             <option value="posix-c++">Node for C++ on POSIX systems</option>
                             <option value="python">Node for Python</option>
@@ -220,12 +220,12 @@ onBeforeUnmount(() => {
                             <option value="arduino-wifi">Node for Arduino board - WiFi version</option>
                             <option value="arduino-ethernet">Node for Arduino board - Ethernet version</option>
                         </select>
-                        <div class="card-body px-3 py-2">
+                        <div class="card-body d-block px-3 py-2">
 
                             <!-- *********************************************************************************** -->
 
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="md:col-6">
 
                                     <div class="mb-3">
                                         <label class="form-label" for="F7F2361C">Node name</label>
@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
                                     </div>
 
                                 </div>
-                                <div class="col-md-6">
+                                <div class="md:col-6">
 
                                     <div class="mb-3">
                                         <label class="form-label" for="A75F14A0">Node timeout [ms]</label>
@@ -246,11 +246,13 @@ onBeforeUnmount(() => {
                             <!-- *********************************************************************************** -->
 
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="md:col-6">
 
-                                    <div class="form-check form-switch mb-3" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
-                                        <input class="form-check-input" type="checkbox" role="switch" :true-value="true" :false-value="false" id="A313C013" v-model="globals.hardcoded" />
-                                        <label class="form-check-label" for="A313C013">Hardcoded configuration</label>
+                                    <div class="form-field mb-3" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
+                                        <div class="switch">
+                                            <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="A313C013" v-model="globals.hardcoded" />
+                                        </div>
+                                        <label for="A313C013">Hardcoded configuration</label>
                                     </div>
 
                                     <div class="mb-3" :hidden="globals.mode !== 'arduino-wifi'">
@@ -260,17 +262,19 @@ onBeforeUnmount(() => {
 
                                     <div class="mb-3" :hidden="globals.mode !== 'arduino-ethernet'">
                                         <label class="form-label" for="F6C2CDF9">Ethernet controller</label>
-                                        <select class="form-select form-select-sm" id="F6C2CDF9" v-model="globals.ethernetController">
+                                        <select class="form-control form-control-sm" id="F6C2CDF9" v-model="globals.ethernetController">
                                             <option value="w5500">W5500</option>
                                         </select>
                                     </div>
 
                                 </div>
-                                <div class="col-md-6">
+                                <div class="md:col-6">
 
-                                    <div class="form-check form-switch mb-3" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
-                                        <input class="form-check-input" type="checkbox" role="switch" :true-value="true" :false-value="false" id="FAD1B43F" v-model="globals.static" />
-                                        <label class="form-check-label" for="FAD1B43F">Statically-linked executable</label>
+                                    <div class="form-field mb-3" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
+                                        <div class="switch">
+                                            <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="FAD1B43F" v-model="globals.static" />
+                                        </div>
+                                        <label for="FAD1B43F">Statically-linked executable</label>
                                     </div>
 
                                     <div class="mb-3" :hidden="globals.mode !== 'arduino-wifi'">
@@ -289,7 +293,7 @@ onBeforeUnmount(() => {
                             <!-- *********************************************************************************** -->
 
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="md:col-6">
 
                                     <div class="mb-0" :hidden="!['arduino-wifi', 'arduino-ethernet'].includes(globals.mode)">
                                         <label class="form-label" for="F0C0396D">PlatformIO board</label>
@@ -306,7 +310,7 @@ onBeforeUnmount(() => {
                                     </div>
 
                                 </div>
-                                <div class="col-md-6">
+                                <div class="md:col-6">
 
                                     <div class="mb-1">
 
@@ -324,38 +328,31 @@ onBeforeUnmount(() => {
 
                                                 <!-- *************************************************************** -->
 
-                                                <button class="btn btn-outline-success" type="button" :disabled="!globals.nodeName || changed || !path" style="border-radius: 0 !important;" @click="generate()">
+                                                <button class="btn-outline theme-success" type="button" :disabled="!globals.nodeName || changed || !path" style="border-radius: 0 !important;" @click="generate()">
                                                     <i class="bi bi-tornado"></i> Generate
                                                 </button>
 
                                                 <!-- *************************************************************** -->
 
-                                                <button class="btn btn-outline-success dropdown-toggle dropdown-toggle-split" type="button" data-bs-toggle="dropdown">
-                                                    <span class="visually-hidden">Toggle Dropdown</span>
+                                                <button class="btn-outline theme-success" type="button" data-bs-toggle="menu" aria-expanded="false">
+                                                    <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                                                    <span class="visually-hidden">Toggle Menu</span>
                                                 </button>
 
-                                                <ul class="dropdown-menu">
-                                                    <li>
-                                                        <button class="dropdown-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-cmake')">
-                                                            <i class="bi bi-exclamation-triangle text-danger"></i> Override CMake
-                                                        </button>
-                                                    </li>
-                                                    <li>
-                                                        <button class="dropdown-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-main')">
-                                                            <i class="bi bi-exclamation-triangle text-danger"></i> Override main.c
-                                                        </button>
-                                                    </li>
-                                                    <li>
-                                                        <button class="dropdown-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-device')">
-                                                            <i class="bi bi-exclamation-triangle text-danger"></i> Override devices
-                                                        </button>
-                                                    </li>
-                                                    <li>
-                                                        <button class="dropdown-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-project')">
-                                                            <i class="bi bi-exclamation-triangle text-danger"></i> Override project
-                                                        </button>
-                                                    </li>
-                                                </ul>
+                                                <div class="menu">
+                                                    <button class="menu-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-cmake')">
+                                                        <i class="bi bi-exclamation-triangle fg-danger"></i> Override CMake
+                                                    </button>
+                                                    <button class="menu-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-main')">
+                                                        <i class="bi bi-exclamation-triangle fg-danger"></i> Override main.c
+                                                    </button>
+                                                    <button class="menu-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-device')">
+                                                        <i class="bi bi-exclamation-triangle fg-danger"></i> Override devices
+                                                    </button>
+                                                    <button class="menu-item" type="button" :disabled="!globals.nodeName || changed || !path" @click="generate('override-project')">
+                                                        <i class="bi bi-exclamation-triangle fg-danger"></i> Override project
+                                                    </button>
+                                                </div>
 
                                                 <!-- *************************************************************** -->
 
@@ -385,20 +382,22 @@ onBeforeUnmount(() => {
                         <div class="card-header px-3 py-2">
                             Connectivity
                         </div>
-                        <div class="card-body px-3 py-2">
+                        <div class="card-body d-block px-3 py-2">
 
                             <!-- *********************************************************************************** -->
 
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="md:col-4">
 
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" role="switch" :true-value="true" :false-value="false" id="DE177D55" v-model="globals.enableMQTT" />
-                                        <label class="form-check-label" for="DE177D55">Enable MQTT</label>
+                                    <div class="form-field mb-3">
+                                        <div class="switch">
+                                            <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="DE177D55" v-model="globals.enableMQTT" />
+                                        </div>
+                                        <label for="DE177D55">Enable MQTT</label>
                                     </div>
 
                                 </div>
-                                <div class="col-md-8">
+                                <div class="md:col-8">
 
                                     <div class="mb-3">
                                         <label class="form-label" for="F23468E8">URL</label>
@@ -406,15 +405,15 @@ onBeforeUnmount(() => {
                                     </div>
 
                                     <div class="row">
-                                        <div class="col-md-6">
+                                        <div class="md:col-6">
                                             <div class="mb-3">
-                                                <label class="form-label" for="C8A2E5EB">Username<sup class="text-secondary">opt</sup></label>
+                                                <label class="form-label" for="C8A2E5EB">Username<sup class="fg-2">opt</sup></label>
                                                 <input class="form-control form-control-sm" type="text" placeholder="Username" :disabled="!globals.enableMQTT" autocomplete="username" id="C8A2E5EB" v-model.trim="globals.mqttUsername" />
                                             </div>
                                         </div>
-                                        <div class="col-md-6">
+                                        <div class="md:col-6">
                                             <div class="mb-3">
-                                                <label class="form-label" for="CC00EA1C">Password<sup class="text-secondary">opt</sup></label>
+                                                <label class="form-label" for="CC00EA1C">Password<sup class="fg-2">opt</sup></label>
                                                 <input class="form-control form-control-sm" type="text" placeholder="Password" :disabled="!globals.enableMQTT" v-password-toggle id="CC00EA1C" v-model.trim="globals.mqttPassword" />
                                             </div>
                                         </div>
@@ -426,15 +425,17 @@ onBeforeUnmount(() => {
                             <!-- *********************************************************************************** -->
 
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="md:col-4">
 
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" role="switch" :true-value="true" :false-value="false" id="D7EAB517" v-model="globals.enableNSS" />
-                                        <label class="form-check-label" for="D7EAB517">Enable Streaming</label>
+                                    <div class="form-field mb-3">
+                                        <div class="switch">
+                                            <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="D7EAB517" v-model="globals.enableNSS" />
+                                        </div>
+                                        <label for="D7EAB517">Enable Streaming</label>
                                     </div>
 
                                 </div>
-                                <div class="col-md-8">
+                                <div class="md:col-8">
 
                                     <div class="mb-3">
                                         <label class="form-label" for="D197DB2C">URL</label>
@@ -447,15 +448,17 @@ onBeforeUnmount(() => {
                             <!-- *********************************************************************************** -->
 
                             <div class="row">
-                                <div class="col-md-4">
+                                <div class="md:col-4">
 
-                                    <div class="form-check form-switch mb-3">
-                                        <input class="form-check-input" type="checkbox" role="switch" :true-value="true" :false-value="false" id="A925CE04" v-model="globals.enableINDI" />
-                                        <label class="form-check-label" for="A925CE04">Enable INDI compat.</label>
+                                    <div class="form-field mb-3">
+                                        <div class="switch">
+                                            <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="A925CE04" v-model="globals.enableINDI" />
+                                        </div>
+                                        <label for="A925CE04">Enable INDI compat.</label>
                                     </div>
 
                                 </div>
-                                <div class="col-md-8">
+                                <div class="md:col-8">
 
                                     <div class="mb-1">
                                         <label class="form-label" for="B6FB4EA2">URL</label>
@@ -473,7 +476,7 @@ onBeforeUnmount(() => {
                     <!-- ******************************************************************************************* -->
 
                 </div>
-                <div class="col-md-6">
+                <div class="md:col-6">
 
                     <!-- ******************************************************************************************* -->
 
