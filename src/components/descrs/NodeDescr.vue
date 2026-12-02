@@ -4,8 +4,6 @@
 
 import {inject, reactive, onMounted, onBeforeUnmount} from 'vue';
 
-import Multiselect from '@vueform/multiselect';
-
 import {Tooltip} from 'bootstrap';
 
 /*--------------------------------------------------------------------------------------------------------------------*/
@@ -297,16 +295,7 @@ onBeforeUnmount(() => {
 
                                     <div class="form-field" :hidden="!['arduino-wifi', 'arduino-ethernet'].includes(globals.mode)">
                                         <label class="form-label" for="F0C0396D">PlatformIO board</label>
-                                        <multiselect
-                                            mode="single"
-                                            :can-clear="true"
-                                            :searchable="true"
-                                            :create-option="true"
-                                            :close-on-select="true"
-                                            :options="state.boards"
-                                            id="F0C0396D"
-                                            v-model="globals.board"
-                                        />
+                                        <combobox :searchable="true" :can-clear="true" :allow-custom="true" :close-on-select="true" :options="state.boards" id="F0C0396D" v-model="globals.board" />
                                     </div>
 
                                 </div>
