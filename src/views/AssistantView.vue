@@ -217,7 +217,7 @@ const saveDrv = () => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="overflow-y-auto h-100 w-100 p-3">
+    <div class="overflow-x-hidden overflow-y-auto h-100 w-100 p-5">
 
         <node-descr :theme="state.theme" :globals="state.globals" :changed="state.changed" :path="state.path" />
 

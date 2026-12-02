@@ -82,8 +82,8 @@ const vectorRm = (vector) => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="card shadow-sm mb-3">
-        <div class="card-header px-3 py-2">
+    <div class="card shadow-sm">
+        <div class="card-header d-block">
             <i class="bi bi-braces"></i>
             Vectors
             [
@@ -93,59 +93,61 @@ const vectorRm = (vector) => {
             </button>
             ]
         </div>
-        <div class="card-body d-block px-3 py-2">
+        <div class="card-body">
 
             <!-- *************************************************************************************************** -->
 
-            <table class="table table-sm table-striped">
+            <div class="table-responsive">
+                <table class="table table-sm table-striped mb-0">
 
-                <!-- *********************************************************************************************** -->
+                    <!-- ******************************************************************************************* -->
 
-                <thead>
-                    <tr>
-                        <th class="text-center" style="width: 105px;">
-                            Tools
-                        </th>
-                        <th class="text-center" style="width: auto;">
-                            Vector name
-                        </th>
-                        <th class="text-center" style="width: auto;">
-                            Vector type
-                        </th>
-                    </tr>
-                </thead>
-
-                <!-- *********************************************************************************************** -->
-
-                <draggable tag="tbody" handle=".drag-handle" item-key="id" v-model="sortedVectors" @end="onDragEnd">
-                    <template #item="{element: vector}">
-                        <tr :key="vector.id">
-                            <td class="text-center">
-                                <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
-                                <button class="btn-sm btn-link" type="button" @click="vectorRm(vector)">
-                                    <i class="bi bi-trash2 fg-danger"></i>
-                                </button>
-                            </td>
-                            <td class="text-start">
-                                <input class="form-control form-control-sm" type="text" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" v-model.trim="vector.name" />
-                            </td>
-                            <td class="text-start">
-                                <select class="form-control form-control-sm" v-model="vector.type">
-                                    <option value="number">Number</option>
-                                    <option value="text">Text</option>
-                                    <option value="light">Light</option>
-                                    <option value="switch">Switch</option>
-                                    <option value="blob">BLOB</option>
-                                    <option value="stream">Stream</option>
-                                </select>
-                            </td>
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 105px;">
+                                Tools
+                            </th>
+                            <th class="text-center" style="width: auto;">
+                                Vector name
+                            </th>
+                            <th class="text-center" style="width: auto;">
+                                Vector type
+                            </th>
                         </tr>
-                    </template>
-                </draggable>
+                    </thead>
 
-                <!-- *********************************************************************************************** -->
+                    <!-- ******************************************************************************************* -->
 
-            </table>
+                    <draggable tag="tbody" handle=".drag-handle" item-key="id" v-model="sortedVectors" @end="onDragEnd">
+                        <template #item="{element: vector}">
+                            <tr :key="vector.id">
+                                <td class="text-center">
+                                    <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
+                                    <button class="btn-sm btn-link" type="button" @click="vectorRm(vector)">
+                                        <i class="bi bi-trash2 fg-danger"></i>
+                                    </button>
+                                </td>
+                                <td class="text-start">
+                                    <input class="form-control form-control-sm" type="text" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" v-model.trim="vector.name" />
+                                </td>
+                                <td class="text-start">
+                                    <select class="form-control form-control-sm" v-model="vector.type">
+                                        <option value="number">Number</option>
+                                        <option value="text">Text</option>
+                                        <option value="light">Light</option>
+                                        <option value="switch">Switch</option>
+                                        <option value="blob">BLOB</option>
+                                        <option value="stream">Stream</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </template>
+                    </draggable>
+
+                    <!-- ******************************************************************************************* -->
+
+                </table>
+            </div>
 
             <!-- *************************************************************************************************** -->
 

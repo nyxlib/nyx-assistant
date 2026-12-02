@@ -122,8 +122,8 @@ onMounted(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <div class="card shadow-sm mb-3">
-        <div class="card-header px-3 py-2">
+    <div class="card shadow-sm">
+        <div class="card-header d-block">
             <i class="bi bi-cpu"></i>
             Devices
             [
@@ -142,46 +142,48 @@ onMounted(() => {
             </div>
             ]
         </div>
-        <div class="card-body d-block px-3 py-2">
+        <div class="card-body">
 
             <!-- *************************************************************************************************** -->
 
-            <table class="table table-sm table-striped">
+            <div class="table-responsive">
+                <table class="table table-sm table-striped mb-0">
 
-                <!-- *********************************************************************************************** -->
+                    <!-- ******************************************************************************************* -->
 
-                <thead>
-                    <tr>
-                        <th class="text-center" style="width: 105px;">
-                            Tools
-                        </th>
-                        <th class="text-center" style="width: auto;">
-                            Device name
-                        </th>
-                    </tr>
-                </thead>
-
-                <!-- *********************************************************************************************** -->
-
-                <draggable tag="tbody" handle=".drag-handle" item-key="id" v-model="sortedDevices" @end="onDragEnd">
-                    <template #item="{element: device}">
-                        <tr :key="device.id">
-                            <td class="text-center">
-                                <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
-                                <button class="btn-sm btn-link" type="button" @click="deviceRm(device)">
-                                    <i class="bi bi-trash2 fg-danger"></i>
-                                </button>
-                            </td>
-                            <td class="text-start">
-                                <input class="form-control form-control-sm" type="text" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" v-model.trim="device.name" />
-                            </td>
+                    <thead>
+                        <tr>
+                            <th class="text-center" style="width: 105px;">
+                                Tools
+                            </th>
+                            <th class="text-center" style="width: auto;">
+                                Device name
+                            </th>
                         </tr>
-                    </template>
-                </draggable>
+                    </thead>
 
-                <!-- *********************************************************************************************** -->
+                    <!-- ******************************************************************************************* -->
 
-            </table>
+                    <draggable tag="tbody" handle=".drag-handle" item-key="id" v-model="sortedDevices" @end="onDragEnd">
+                        <template #item="{element: device}">
+                            <tr :key="device.id">
+                                <td class="text-center">
+                                    <i class="bi bi-list drag-handle" style="cursor: grab;"></i>
+                                    <button class="btn-sm btn-link" type="button" @click="deviceRm(device)">
+                                        <i class="bi bi-trash2 fg-danger"></i>
+                                    </button>
+                                </td>
+                                <td class="text-start">
+                                    <input class="form-control form-control-sm" type="text" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" v-model.trim="device.name" />
+                                </td>
+                            </tr>
+                        </template>
+                    </draggable>
+
+                    <!-- ******************************************************************************************* -->
+
+                </table>
+            </div>
 
             <!-- *************************************************************************************************** -->
 

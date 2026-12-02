@@ -200,19 +200,19 @@ onBeforeUnmount(() => {
 
     <!-- *********************************************************************************************************** -->
 
-    <nav-tabs margin="mb-3">
+    <nav-tabs>
 
         <!-- ******************************************************************************************************* -->
 
         <tab-pane title="Node" icon="hdd-network" @show="() => tooltipInstance?.show()" @hide="() => tooltipInstance?.hide()">
 
-            <div class="row">
-                <div class="md:col-6">
+            <div class="row g-5">
+                <div class="md:col-6 d-flex flex-column gap-5">
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="card shadow-sm mb-3" id="E4760D6D">
-                        <select class="card-header form-control border-0 border-bottom px-3 py-2" v-model="globals.mode">
+                    <div class="card shadow-sm" id="E4760D6D">
+                        <select class="card-header form-control border-0 border-bottom" v-model="globals.mode">
                             <option value="posix-c">Node for C on POSIX systems</option>
                             <option value="posix-c++">Node for C++ on POSIX systems</option>
                             <option value="python">Node for Python</option>
@@ -220,14 +220,14 @@ onBeforeUnmount(() => {
                             <option value="arduino-wifi">Node for Arduino board - WiFi version</option>
                             <option value="arduino-ethernet">Node for Arduino board - Ethernet version</option>
                         </select>
-                        <div class="card-body d-block px-3 py-2">
+                        <div class="card-body">
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="row">
+                            <div class="row gy-3">
                                 <div class="md:col-6">
 
-                                    <div class="mb-3">
+                                    <div class="form-field">
                                         <label class="form-label" for="F7F2361C">Node name</label>
                                         <input class="form-control form-control-sm" type="text" placeholder="Node name" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" id="F7F2361C" v-model.trim="globals.nodeName" />
                                     </div>
@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
                                 </div>
                                 <div class="md:col-6">
 
-                                    <div class="mb-3">
+                                    <div class="form-field">
                                         <label class="form-label" for="A75F14A0">Node timeout [ms]</label>
                                         <input class="form-control form-control-sm" type="number" min="1" step="1" placeholder="Node timeout" required="required" id="A75F14A0" v-model.number="globals.nodeTimeout" />
                                     </div>
@@ -245,22 +245,22 @@ onBeforeUnmount(() => {
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="row">
-                                <div class="md:col-6">
+                            <div class="row gy-3">
+                                <div class="md:col-6 form-group">
 
-                                    <div class="form-field mb-3" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
+                                    <div class="form-field" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
                                         <div class="switch">
                                             <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="A313C013" v-model="globals.hardcoded" />
                                         </div>
                                         <label for="A313C013">Hardcoded configuration</label>
                                     </div>
 
-                                    <div class="mb-3" :hidden="globals.mode !== 'arduino-wifi'">
+                                    <div class="form-field" :hidden="globals.mode !== 'arduino-wifi'">
                                         <label class="form-label" for="EFCECA87">WiFi SSID</label>
                                         <input class="form-control form-control-sm" type="text" placeholder="WiFi SSID" required="required" autocomplete="username" id="EFCECA87" v-model.trim="globals.wifiSSID" />
                                     </div>
 
-                                    <div class="mb-3" :hidden="globals.mode !== 'arduino-ethernet'">
+                                    <div class="form-field" :hidden="globals.mode !== 'arduino-ethernet'">
                                         <label class="form-label" for="F6C2CDF9">Ethernet controller</label>
                                         <select class="form-control form-control-sm" id="F6C2CDF9" v-model="globals.ethernetController">
                                             <option value="w5500">W5500</option>
@@ -268,21 +268,21 @@ onBeforeUnmount(() => {
                                     </div>
 
                                 </div>
-                                <div class="md:col-6">
+                                <div class="md:col-6 form-group">
 
-                                    <div class="form-field mb-3" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
+                                    <div class="form-field" :hidden="!['posix-c', 'posix-c++', 'python', 'gnuradio'].includes(globals.mode)">
                                         <div class="switch">
                                             <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="FAD1B43F" v-model="globals.static" />
                                         </div>
                                         <label for="FAD1B43F">Statically-linked executable</label>
                                     </div>
 
-                                    <div class="mb-3" :hidden="globals.mode !== 'arduino-wifi'">
+                                    <div class="form-field" :hidden="globals.mode !== 'arduino-wifi'">
                                         <label class="form-label" for="E87BBCE3">WiFi password</label>
                                         <input class="form-control form-control-sm" type="text" placeholder="WiFi password" required="required" v-password-toggle id="E87BBCE3" v-model.trim="globals.wifiPassword" />
                                     </div>
 
-                                    <div class="mb-3" :hidden="globals.mode !== 'arduino-ethernet'">
+                                    <div class="form-field" :hidden="globals.mode !== 'arduino-ethernet'">
                                         <label class="form-label" for="EAEEA67C">Ethernet CS pin</label>
                                         <input class="form-control form-control-sm" type="number" min="0" placeholder="Ethernet CS pin" required="required" id="EAEEA67C" v-model.number="globals.ethernetCSPin" />
                                     </div>
@@ -292,10 +292,10 @@ onBeforeUnmount(() => {
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="row">
+                            <div class="row gy-3">
                                 <div class="md:col-6">
 
-                                    <div class="mb-0" :hidden="!['arduino-wifi', 'arduino-ethernet'].includes(globals.mode)">
+                                    <div class="form-field" :hidden="!['arduino-wifi', 'arduino-ethernet'].includes(globals.mode)">
                                         <label class="form-label" for="F0C0396D">PlatformIO board</label>
                                         <multiselect
                                             mode="single"
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
                                 </div>
                                 <div class="md:col-6">
 
-                                    <div class="mb-1">
+                                    <div class="form-field">
 
                                         <label class="form-label" for="B6BD1084">Generate</label>
 
@@ -378,18 +378,18 @@ onBeforeUnmount(() => {
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="card shadow-sm mb-3">
-                        <div class="card-header px-3 py-2">
+                    <div class="card shadow-sm">
+                        <div class="card-header d-block">
                             Connectivity
                         </div>
-                        <div class="card-body d-block px-3 py-2">
+                        <div class="card-body">
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="row">
+                            <div class="row gy-3">
                                 <div class="md:col-4">
 
-                                    <div class="form-field mb-3">
+                                    <div class="form-field">
                                         <div class="switch">
                                             <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="DE177D55" v-model="globals.enableMQTT" />
                                         </div>
@@ -397,23 +397,23 @@ onBeforeUnmount(() => {
                                     </div>
 
                                 </div>
-                                <div class="md:col-8">
+                                <div class="md:col-8 form-group">
 
-                                    <div class="mb-3">
+                                    <div class="form-field">
                                         <label class="form-label" for="F23468E8">URL</label>
                                         <input class="form-control form-control-sm" type="text" placeholder="e.g. mqtt://localhost:1883" required="required" :disabled="!globals.enableMQTT" id="F23468E8" v-model.trim="globals.mqttURL" />
                                     </div>
 
-                                    <div class="row">
+                                    <div class="row gy-3">
                                         <div class="md:col-6">
-                                            <div class="mb-3">
-                                                <label class="form-label" for="C8A2E5EB">Username<sup class="fg-2">opt</sup></label>
+                                            <div class="form-field">
+                                                <label class="form-label" for="C8A2E5EB">Username<sup class="fg-secondary">opt</sup></label>
                                                 <input class="form-control form-control-sm" type="text" placeholder="Username" :disabled="!globals.enableMQTT" autocomplete="username" id="C8A2E5EB" v-model.trim="globals.mqttUsername" />
                                             </div>
                                         </div>
                                         <div class="md:col-6">
-                                            <div class="mb-3">
-                                                <label class="form-label" for="CC00EA1C">Password<sup class="fg-2">opt</sup></label>
+                                            <div class="form-field">
+                                                <label class="form-label" for="CC00EA1C">Password<sup class="fg-secondary">opt</sup></label>
                                                 <input class="form-control form-control-sm" type="text" placeholder="Password" :disabled="!globals.enableMQTT" v-password-toggle id="CC00EA1C" v-model.trim="globals.mqttPassword" />
                                             </div>
                                         </div>
@@ -424,10 +424,10 @@ onBeforeUnmount(() => {
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="row">
+                            <div class="row gy-3">
                                 <div class="md:col-4">
 
-                                    <div class="form-field mb-3">
+                                    <div class="form-field">
                                         <div class="switch">
                                             <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="D7EAB517" v-model="globals.enableNSS" />
                                         </div>
@@ -437,7 +437,7 @@ onBeforeUnmount(() => {
                                 </div>
                                 <div class="md:col-8">
 
-                                    <div class="mb-3">
+                                    <div class="form-field">
                                         <label class="form-label" for="D197DB2C">URL</label>
                                         <input class="form-control form-control-sm" type="text" placeholder="e.g. tcp://localhost:8888" required="required" :disabled="!globals.enableNSS" id="D197DB2C" v-model.trim="globals.nssURL" />
                                     </div>
@@ -447,10 +447,10 @@ onBeforeUnmount(() => {
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="row">
+                            <div class="row gy-3">
                                 <div class="md:col-4">
 
-                                    <div class="form-field mb-3">
+                                    <div class="form-field">
                                         <div class="switch">
                                             <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="A925CE04" v-model="globals.enableINDI" />
                                         </div>
@@ -460,7 +460,7 @@ onBeforeUnmount(() => {
                                 </div>
                                 <div class="md:col-8">
 
-                                    <div class="mb-1">
+                                    <div class="form-field">
                                         <label class="form-label" for="B6FB4EA2">URL</label>
                                         <input class="form-control form-control-sm" type="text" placeholder="e.g. tcp://0.0.0.0:7625" required="required" :disabled="!globals.enableINDI" id="B6FB4EA2" v-model.trim="globals.indiURL" />
                                     </div>

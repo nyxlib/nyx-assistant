@@ -20,26 +20,26 @@ const configStore = addon.configStore();
 
 <template>
 
-    <div>
+    <div class="container">
 
-        <!-- *********************************************************************************************************** -->
+        <!-- ******************************************************************************************************* -->
 
-        <div class="card shadow-sm mx-auto mb-3 w-100 lg:w-50">
-            <div class="card-header">
+        <div class="card shadow-sm mx-auto w-100 lg:w-50">
+            <div class="card-header d-block">
                 Nyx Gen
             </div>
-            <div class="card-body d-block">
+            <div class="card-body">
 
                 <!-- *********************************************************************************************** -->
 
-                <div class="mb-3">
+                <div class="form-field">
                     <label for="AD718E97" class="form-label">Nyx Gen path</label>
                     <input class="form-control" type="text" placeholder="/usr/bin/nyx-gen" :disabled="!runtime.isDesktop" id="AD718E97" v-model="configStore.globals.nyx_assistant.nyx_gen_path" />
                 </div>
 
                 <!-- *********************************************************************************************** -->
 
-                <div class="alert theme-primary mb-0" role="alert">
+                <div class="alert theme-primary" role="alert">
                     <i class="bi bi-download"></i> <a href="https://github.com/nyxlib/nyx-gen" target="_blank">Install Nyx Gen.</a>
                 </div>
 

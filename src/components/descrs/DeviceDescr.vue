@@ -31,47 +31,47 @@ const props = defineProps({
 
     <!-- *********************************************************************************************************** -->
 
-    <nav-tabs margin="mb-3">
+    <nav-tabs>
 
         <!-- ******************************************************************************************************* -->
 
         <tab-pane title="Device">
 
-            <div class="row">
+            <div class="row g-5">
                 <div class="md:col-4">
 
                     <!-- ******************************************************************************************* -->
 
-                    <div class="card shadow-sm mb-3">
-                        <div class="card-header px-3 py-2">
+                    <div class="card shadow-sm">
+                        <div class="card-header d-block">
                             Device <i class="bi bi-info-circle-fill" :title="`Id: ${device.id}`" v-tooltip></i>
                         </div>
-                        <div class="card-body d-block px-3 py-2">
+                        <div class="card-body">
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="mb-3">
+                            <div class="form-field">
                                 <label class="form-label" for="C29507AB">Device name</label>
                                 <input class="form-control form-control-sm" type="text" placeholder="Device name" pattern="[a-zA-Z_][a-zA-Z0-9_]*" required="required" id="C29507AB" v-model.trim="device.name" />
                             </div>
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="mb-3">
+                            <div class="form-field">
                                 <label class="form-label" for="F981816D">Parent C++ class (default: Nyx::BaseDevice)</label>
                                 <input class="form-control form-control-sm" type="text" placeholder="Parent C++ class" :disabled="props.mode !== 'posix-c++'" id="F981816D" v-model.trim="device.parentClass" />
                             </div>
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="mb-3">
+                            <div class="form-field">
                                 <label class="form-label" for="E36C71AB">Additional C++ headers</label>
                                 <textarea class="form-control form-control-sm" rows="6" placeholder="#include <...>" :disabled="props.mode !== 'posix-c++'" id="E36C71AB" v-model.trim="device.additionalHeaders"></textarea>
                             </div>
 
                             <!-- *********************************************************************************** -->
 
-                            <div class="form-field mb-0">
+                            <div class="form-field">
                                 <div class="switch">
                                     <input type="checkbox" role="switch" :true-value="true" :false-value="false" id="E5C4DAF2" v-model="device.disabled" />
                                 </div>
