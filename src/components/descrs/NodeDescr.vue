@@ -138,7 +138,7 @@ onMounted(() => {
 
         response.json().then((result) => {
 
-            if(Object.prototype.toString.call(result) === '[object Object]')
+            if(Array.isArray(result))
             {
                 state.boards = result.map((board) => ({
                     value: `${board.platform}|${board.id}|${board.ram}`,
